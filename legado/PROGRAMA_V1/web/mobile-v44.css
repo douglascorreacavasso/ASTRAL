@@ -1,0 +1,25 @@
+/* V4.4: mobile, safe areas and theme-aware shared controls */
+:root{color-scheme:dark;--v44-focus:var(--ouro,#fde68a)}
+header,nav,#status{background:var(--caixa);border-color:var(--borda)}
+input,select,textarea,dialog{background:var(--fundo);color:var(--texto);border-color:var(--borda)}
+.mini,.bt,.hub-grid button,.vis37-controls button{background:var(--caixa);color:var(--texto);border:1px solid var(--borda)}
+.mini:hover,.bt:hover,.hub-grid button:hover{border-color:var(--ouro);background:var(--fundo)}
+:focus-visible{outline:2px solid var(--v44-focus);outline-offset:2px}
+.vis37-pane.v44-gesture{touch-action:none;cursor:grab}.vis37-pane.v44-gesture:active{cursor:grabbing}
+.vis37-controls button[aria-pressed=true]{border:2px solid var(--ouro)}
+.vis37-pane svg{max-width:none;min-width:0}
+.astral-vis37.v44-expanded .vis37-pane{max-height:72dvh}
+@media(max-width:760px),(max-height:520px) and (orientation:landscape){
+ header{flex-wrap:wrap;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));gap:6px}
+ header .tools{flex:1 0 100%;max-width:100%;overflow-x:auto;scrollbar-width:thin;min-width:0}
+ header .tools button,header .tools select,nav button,.mini,.bt{min-height:44px}
+ header .quem{min-width:0;max-width:100%} nav{background:var(--caixa);scrollbar-width:thin}
+ main{min-width:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+ .grade{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+ .linha>*{max-width:100%;min-width:0} input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;max-width:100%}
+ dialog,.astral-hub,.lab-v3.v32{max-width:calc(100vw - 16px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain}
+ .hub-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+ .vis37-controls{position:sticky;top:0;z-index:2;background:var(--caixa);padding:4px 0}
+ .vis37-pane{max-height:55dvh}.astral-vis37.v44-expanded .vis37-pane{max-height:72dvh}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

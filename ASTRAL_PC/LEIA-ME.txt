@@ -1,0 +1,10 @@
+ASTRAL — aplicação desktop
+
+Para instalar ou abrir, volte à raiz do projeto:
+Windows: ASTRAL.exe ou ABRIR_ASTRAL.exe na raiz (BAT alternativo).
+macOS: INSTALAR_ASTRAL.app. Linux: INSTALAR_ASTRAL_LINUX.
+O assistente usa uma janela gráfica, não solicita confirmação pelo terminal.
+Para conectar um celular, use ABRIR_ASTRAL_CELULAR.bat/.sh na raiz.
+Dados pessoais: ~/.astral/DADOS. Exportações: ~/.astral/SAIDA.
+Esta pasta contém o motor e os recursos de interface, não um instalador isolado.
+Consulte README.md na raiz para os requisitos de instalação e limitações.

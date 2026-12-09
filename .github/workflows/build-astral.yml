@@ -1,0 +1,46 @@
+name: Build ASTRAL desktop
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pyinstaller==6.11.1 pywebview==5.4 pillow
+      - if: runner.os == 'Windows'
+        run: choco install innosetup -y
+      - if: runner.os == 'Linux'
+        run: python -m pip install "pywebview[qt]==5.4"
+      - if: runner.os == 'Windows'
+        name: Smoke test da janela nativa (sem instalar)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath (Join-Path $PWD 'INSTALAR_ASTRAL.exe') -ArgumentList '--self-test-gui' -PassThru
+          if (!$p.WaitForExit(30000)) { $p.Kill(); throw 'A janela de teste não encerrou no limite' }
+          if ($p.ExitCode -ne 0) { throw "Teste GUI falhou: $($p.ExitCode)" }
+      - run: python distribuicao/build.py
+      - if: runner.os == 'Windows'
+        name: Checksums do instalador convencional
+        shell: pwsh
+        run: |
+          Get-ChildItem dist -File -Filter '*.exe' | ForEach-Object {
+            $hash = (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant()
+            "$hash  $($_.Name)" | Set-Content -Encoding ascii ($_.FullName + '.sha256')
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ASTRAL-${{ matrix.os }}
+          path: |
+            dist/*.zip
+            dist/*.exe
+            dist/*.exe.sha256
+            dist/*.deb
+            dist/*.dmg

@@ -1,0 +1,19 @@
+ASTRAL para PC  -  mapa astral no seu computador
+=================================================
+
+O que e: o mesmo ASTRAL do celular (mapa, cartao, Stories, WhatsApp, linha do tempo, Perguntar ao ceu, aulas), agora rodando no seu
+computador. Os seus dados ficam na pasta DADOS (ao lado deste arquivo) e o que voce exportar vai para a pasta SAIDA. Nada vai para a internet.
+
+Como abrir
+  1. Instale o Python 3.9 ou mais novo (https://www.python.org/downloads/), marcando "Add Python to PATH". So na primeira vez.
+  2. De dois cliques em ABRIR_ASTRAL.bat. O programa abre no navegador. Deixe a janela preta aberta enquanto usar.
+
+Usar tambem pelo celular (mesmo wi-fi)
+  1. De dois cliques em ABRIR_ASTRAL_CELULAR.bat.
+  2. Na Ajuda do ASTRAL aparece um QR, o endereco e o PIN. Aponte a camera do celular para o QR (ou digite o endereco).
+  3. Digite o PIN no celular. O PIN e NOVO toda vez que o programa abre. Tudo que voce fizer no celular fica salvo aqui, no computador.
+  4. Se o Windows perguntar sobre o Firewall, permita apenas em "Rede privada". Nao abra essa porta no roteador.
+
+Observacoes
+  - O ASTRAL e uma ferramenta de reflexao; astrologia nao e ciencia exata.
+  - Para apagar seus dados, feche o programa e apague a pasta DADOS.

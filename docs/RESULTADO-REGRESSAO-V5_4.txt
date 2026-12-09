@@ -1,0 +1,11 @@
+ASTRAL V5.4 — resultados executados neste ambiente
+43/43 métodos de testes Python aprovados (unittest).
+9/9 verificações de modelos gráficos aprovadas (Node).
+Web Worker: fila, persistência e respostas aprovadas em ambiente simulado.
+1.000.000 casos determinísticos de auditoria estrutural e angular aprovados, 4 perfis x 250.000.
+65 referências de recursos verificadas pela auditoria.
+Go: compilação cruzada Windows x86-64 GUI bem-sucedida e go vet aprovado.
+Quatro EXEs da raiz: conteúdo idêntico, arquitetura AMD64, seis imagens do ícone original verificadas em cada EXE, SHA-256 registrado.
+YAML dos workflows analisado sem erro; o workflow Windows contém smoke test da janela nativa sem instalar, ainda não executado.
+Pacote público: 119 arquivos, CRC íntegro e conteúdo idêntico aos arquivos do projeto.
+Limitações: não houve execução do EXE, instalação de dependências, renderização de janela, análise Defender ou teste de assinatura em Windows real. Os EXEs não possuem assinatura Authenticode. O instalador convencional Inno Setup ainda é receita de compilação, não um binário já compilado. Os quatro perfis da auditoria não são agentes autônomos nem instalações reais.

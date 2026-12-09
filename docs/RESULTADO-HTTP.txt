@@ -1,0 +1,1 @@
+HTTP local real em /astral-demo/: 34 recursos públicos 200; 2 rotas privadas 404. Não é execução em navegador ou GitHub hospedado.

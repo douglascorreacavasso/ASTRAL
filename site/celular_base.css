@@ -1,0 +1,29 @@
+/* PADRÃO DE CELULAR DOS PROGRAMAS DO DOUG (06/12/2026, Claude: infraestrutura). Peça COMUM: cada programa leva uma cópia IGUAL em web\celular_base.css
+   (os testes comparam) e acrescenta o seu próprio web\celular.css depois dela. Vale para celular DEITADO (altura até 520 px) e em pé (largura até 760 px).
+   Princípios: toque confortável (42 px), nada pula de tamanho, letra de 16 px nos campos (o celular não dá zoom sozinho), faixas que rolam de lado em vez
+   de quebrar em várias linhas, tabelas que rolam dentro da caixa, rodapé no fim do conteúdo (não cobre a tela), sem movimento desnecessário. */
+@media (max-height:520px) and (orientation:landscape), (max-width:760px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:52px}
+  body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);overscroll-behavior-y:contain;-webkit-tap-highlight-color:rgba(232,207,150,.18)}
+  button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),summary{min-height:42px}
+  input,select,textarea{font-size:16px}
+  input[type=checkbox],input[type=radio]{width:22px;height:22px}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  img,svg,canvas,video{max-width:100%}
+  .rolagem-x{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rolagem-x::-webkit-scrollbar{display:none}
+  .rolagem-x>*{flex:none;white-space:nowrap}
+  *{scroll-behavior:auto}
+}
+@media (pointer:coarse){
+  *{-webkit-touch-callout:none}input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+  .tooltip,[title]{-webkit-touch-callout:none}
+}
+@media (max-height:520px) and (orientation:landscape){
+  :root{--altura-util:100dvh}
+  h1{font-size:1.35em}h2{font-size:1.15em}
+}
+@media (orientation:portrait) and (max-width:760px){
+  .so-deitado{display:none!important}
+}
+.so-celular{display:none}
+@media (max-height:520px) and (orientation:landscape), (max-width:760px){.so-celular{display:revert}}

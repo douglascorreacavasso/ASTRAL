@@ -1,0 +1,25 @@
+# ASTRAL V5.5 — esferas de temas, desktop e GitHub
+
+## Windows 10/11 x86-64
+Extraia **todo** o ZIP em uma pasta nova. Abra `ASTRAL.exe`, `ABRIR_ASTRAL.exe` ou `INSTALAR_ASTRAL.exe`. Todos são o mesmo bootstrapper nativo, com o ícone original e subsistema Windows GUI. `ABRIR_ASTRAL_CELULAR.exe` inicia o modo Connect. Se já houver instalação atualizada em `%LOCALAPPDATA%\Programs\ASTRAL`, abre diretamente o aplicativo. Uma versão antiga recebe a confirmação gráfica de atualização. Caso contrário, a janela nativa solicita Sim/Não e mostra o progresso por etapas. A primeira instalação requer internet para baixar componentes oficiais, criar ambiente Python e compilar a aplicação desktop. A janela do aplicativo usa WebView, sem navegador externo.
+
+Os BATs usam caminho absoluto baseado na própria pasta, diretório de trabalho explícito, verificação de existência e diagnóstico imediato de erro. Um BAT pode piscar o CMD por associação do Windows; os EXEs são a opção sem console. A versão 5.4 não inicia o assistente por script PowerShell e não modifica políticas de execução. PowerShell continua sendo usado para funções específicas do sistema, como validação Authenticode do WebView2 e criação de atalhos. Os erros do bootstrapper são apresentados em janela e registrados em `%LOCALAPPDATA%\ASTRAL-build\startup.log` ou em `jobs\install-*\install.log`.
+
+O aplicativo final fica em `%LOCALAPPDATA%\Programs\ASTRAL\ASTRAL.exe` com sua pasta `_internal`. O assistente preserva instalações incompletas antes da substituição, e não remove os dados pessoais em `~/.astral`. Uma instalação existente da V5.5 é reutilizada. A pasta extraída já contém os EXEs de inicialização com ícone; não copie o EXE final instalado isoladamente.
+
+O bootstrapper foi compilado e seus recursos verificados, mas não foi executado em Windows real neste ambiente. Ele ainda não possui assinatura digital. Não desative o Defender/SmartScreen. A alternativa de distribuição convencional está nas receitas Inno Setup e no workflow `Build ASTRAL desktop`; a compilação do pacote convencional e assinatura de código permanecem dependentes de Windows e do certificado do publicador. Consulte `docs/PUBLICACAO_WINDOWS_SEGURA.md` no repositório completo.
+
+## macOS e Linux
+Abra `INSTALAR_ASTRAL.app` no Finder ou `INSTALAR_ASTRAL_LINUX` (Linux x86-64); há também os scripts `.command` e `.sh`. O instalador gráfico usa Python 3.11+ com Tk e componentes do sistema já disponíveis. Pode requerer libGL/XCB/Qt ou bibliotecas de GUI em Linux. O macOS necessita de permissões conforme as políticas de Gatekeeper; o bundle não está assinado/notarizado. Se o aplicativo atualizado existir em local padrão, abre diretamente. Senão, apresenta confirmação e gera o executável na máquina. Não testado em macOS ou em desktop Linux real. As receitas de EXE Inno Setup, DEB e DMG de distribuição permanecem em `distribuicao/` e não são binários prontos.
+
+## Publicação
+Extraia diretamente na raiz do repositório, preserve `.github` e `.nojekyll`. Em Settings → Pages → Source, selecione **GitHub Actions**. O workflow publica `index.html`, `download.html`, manifesto, Service Worker e `site/`. A página de download aponta para `site/publico/ASTRAL_para_PC.zip`, que contém os mesmos instaladores e lançadores da raiz. Não publique dados, certificados, logs ou backups pessoais. A versão de celular funciona no navegador com armazenamento individual; a primeira carga web requer CDN Pyodide. ASTRAL Connect pela internet requer configuração VPN/HTTPS segura. Não abra portas diretamente no roteador.
+
+## Organização
+- `ASTRAL_PC/`: motor, interface desktop e Connect.
+- `site/`: versão pública e pacotes.
+- `distribuicao/`: assistente, código do launcher, receitas de compilação.
+- `docs/`, `testes/`: histórico e testes; `legado/`: versões anteriores não publicadas.
+
+## V5.5 — Esferas de temas
+A barra superior recebeu dez esferas: Observatório (roxo e dourado, padrão), Branco e ouro, Neon, Nebulosa, Solar, Lunar, Hermético, Esmeralda, Abismo e Rubi. Clique para aplicar imediatamente a paleta; o seletor textual continua disponível. A escolha é armazenada localmente e incluída no backup de preferências. No desktop, a nova distribuição preserva o perfil WebView e verifica a presença dos recursos da V5.5 antes de abrir uma instalação antiga. Feche o ASTRAL instalado e execute o `ASTRAL.exe` da nova pasta extraída; autorize a atualização gráfica se solicitada. A versão pública usa os mesmos temas e cache PWA atualizado. Cores semânticas de diagramas, QR e relatórios exportados permanecem independentes da paleta da interface. Instaladores continuam sem assinatura digital. A atualização local ainda requer as dependências da V5.4 e internet.

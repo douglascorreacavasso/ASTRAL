@@ -1,0 +1,45 @@
+/* Loaded last: palette controls and shared application surfaces. */
+html[data-astral-theme] body{background:var(--fundo);color:var(--texto)}
+header .astral-theme-spheres{display:grid;grid-template-columns:repeat(5,26px);gap:1px;flex:0 0 auto;align-items:center;justify-content:center;max-width:100%;padding:2px;}
+.astral-theme-sphere{appearance:none;border:1px solid transparent;background:transparent!important;padding:2px;width:26px;height:26px;min-height:26px;min-width:26px;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:none}
+.astral-theme-sphere span{width:19px;height:19px;border-radius:50%;display:block;background:radial-gradient(circle at 30% 24%,#ffffffb0 0%,transparent 28%),linear-gradient(135deg,var(--sphere-accent) 0%,var(--sphere-accent) 38%,var(--sphere-secondary) 52%,var(--sphere-base) 76%);border:1px solid #9b92a3;box-shadow:inset -2px -2px 4px #0004;pointer-events:none}
+.astral-theme-sphere[aria-pressed=true]{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro)}
+.astral-theme-sphere:hover{border-color:var(--texto)}
+.astral-theme-sphere:focus-visible{outline:2px solid var(--ouro);outline-offset:1px}
+header .astral-theme-select{max-width:155px;font-size:13px;flex:none}
+header .marca{white-space:nowrap;flex:none}header .quem{min-width:0;flex:1 1 auto}header .quem #quem{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .tools{min-width:0;max-width:100%;display:flex;align-items:center;gap:4px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}
+header .tools .mini{white-space:nowrap}
+/* Use the selected theme in shared surfaces, not only the background. */
+html[data-astral-theme] :is(header,nav,#status,#lateral,.caixa,.entrada-cartao,.essencial,.vt-sg,.astral-hub,.lab-v3,.astral-vis37,#painel-pc .caixa-pc,#caixaCelular,.st-fotos,.tec-kpi div,.tec-pes,.vg,#aviso,.balao.canto){background:var(--caixa);color:var(--texto);border-color:var(--borda)}
+html[data-astral-theme] :is(.caixa:before){background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+html[data-astral-theme] :is(.caixa h2,.quadro-titulo:before,.quadro-titulo:after,.marca,.entrada-cartao b,.essencial b,.tec-n,.tec-ic,.vg-m){color:var(--ouro)}
+html[data-astral-theme] :is(.entrada-titulo,.ent-pergunta,.saud,.quadro-titulo,.quem b,.vt-sg span,nav button.on,.chips input:checked+span,.chip-estilo.on,#lateral button:hover){color:var(--texto)}
+html[data-astral-theme] :is(.vt-sg small,.vt-sg em,.vt-lenda,.marca span,.quem,.ent-prog,.aviso,.sub,.dica){color:var(--suave)}
+html[data-astral-theme] :is(#quem,.ent-chip,.chip-estilo.on,nav button.on,.chips input:checked+span,.entrada-cartao:hover,.entrada-cartao:focus-visible,#lateral button:hover){background:var(--theme-hover);border-color:var(--ouro);box-shadow:none}
+html[data-astral-theme] :is(#quem,.ent-chip){color:var(--ouro)}
+html[data-astral-theme] :is(input,select,textarea,dialog,pre.conta,code,iframe.modo-exib,.hub-grid section){background:var(--fundo);color:var(--texto);border-color:var(--borda)}
+html[data-astral-theme] :is(input,select,textarea):focus{border-color:var(--ouro);box-shadow:0 0 0 3px var(--theme-hover)}
+html[data-astral-theme] :is(.mini,.hub-grid button,.vis37-controls button,.lab-v3 button){background:var(--caixa);color:var(--texto);border-color:var(--borda)}
+html[data-astral-theme] :is(.mini,.hub-grid button,.vis37-controls button,.lab-v3 button):hover{background:var(--theme-hover);border-color:var(--ouro)}
+html[data-astral-theme] .bt{background:var(--ouro);color:var(--theme-ink);border-color:var(--ouro);box-shadow:none}
+html[data-astral-theme] .bt:hover{background:var(--ouro2);color:var(--theme-ink);filter:brightness(.94)}
+html[data-astral-theme] :is(th,tr:nth-child(even) td,.trilho,.tec-trilho,.chips label span){background:var(--theme-subtle)}
+html[data-astral-theme] :is(td,th,.caixa h2,.resultado-cab,.tec-bar,.tec-item,.tec-area[open] summary,.vg-c,.lab-v3 details){border-color:var(--borda)}
+html[data-astral-theme] :is(.trilho i,.tec-trilho i){background:var(--lilas)}
+html[data-astral-theme] :is(.tag,.chips label span,.chip-estilo){border-color:var(--borda);color:var(--texto)}
+html[data-astral-theme] :is(.tag.t-tran,.tag.t-casa,.tag.t-prog){color:var(--lilas)}
+html[data-astral-theme] :is(.balao,.tec-raro,#status .ruim){background:var(--ouro);color:var(--theme-ink)}
+html[data-astral-theme] .balao b{background:var(--theme-ink);color:var(--ouro)}
+html[data-astral-theme] :is(#status .ok,.ok-txt){color:var(--ok)}
+html[data-astral-theme] :is(.erro-txt,.ent-erro){color:var(--erro)}
+html[data-astral-theme] #carregando{background:var(--theme-overlay);color:var(--texto)}
+html[data-astral-theme] .roda-c{border-color:var(--borda);border-top-color:var(--ouro)}
+html[data-astral-theme] a{color:var(--ouro)}
+html[data-astral-theme] .bt:is(a){color:var(--theme-ink)}
+html[data-astral-theme="Branco e ouro"] :is(.caixa,.astral-hub,.entrada-cartao){box-shadow:0 5px 18px #513c1910}
+html[data-astral-theme="Neon"] :is(.marca,.caixa h2,.entrada-cartao b){text-shadow:0 0 9px #58f5ef35}
+html[data-astral-theme="Neon"] :is(.entrada-cartao,.astral-hub,.caixa){box-shadow:0 0 14px #58f5ef12}
+/* Keep the semantic colors of chart legends, warning states, QR codes, and exported art. */
+@media(max-width:1250px){header{flex-wrap:wrap;gap:6px}header .tools{flex:1 0 100%;justify-content:flex-start}header .astral-theme-spheres{grid-template-columns:repeat(10,26px)}}
+@media(max-width:760px),(max-height:520px) and (orientation:landscape){header .astral-theme-spheres{display:flex;flex:1 0 100%;justify-content:flex-start;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:thin}header .astral-theme-sphere{flex:0 0 44px;width:44px;height:44px;min-height:44px}header .astral-theme-sphere span{width:27px;height:27px}header .tools{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}header .tools>*{flex:none}header .astral-theme-select{max-width:170px} }

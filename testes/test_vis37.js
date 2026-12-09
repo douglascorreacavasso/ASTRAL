@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');require('../ASTRAL_PC/web/vis-v37.js');const m=globalThis.AstralVisual37.model;
+assert.deepEqual(m('M05',{pares:[{mapas:[1,2],distancia_media:0},{mapas:[1,3],distancia_media:null}]}).cells,[{a:1,b:2,value:0}]);
+assert.equal(m('M04',{pares:[{mapas:[1,2],conjuncoes_mesmo_ponto:[{},{}]}]}).cells[0].value,2);
+assert.equal(m('M19',[]).cells.length,0);
+assert.deepEqual(m('M02',{amostras:[{data:'2026-01-01',total:2},{data:'2026-01-02',total:null}]}).points,[{x:'2026-01-01',y:2}]);
+assert.equal(m('M07',{amostras:[{data:'x',distancia_media:17}]}).points[0].y,17);
+assert.equal(m('M22',{autocorrelacoes:[{defasagem_dias:3,autocorrelacao:-.5}]}).points[0].y,-.5);
+assert.equal(m('M03',[{n:1,concentracao:0}]).points[0].y,0);
+assert.deepEqual(m('M15',{arestas:{sol:'sol',lua:'mer'}}).edges,[{a:'sol',b:'sol'},{a:'lua',b:'mer'}]);
+assert.equal(m('M99',{}),null);console.log('9 verificações de modelos gráficos aprovadas');

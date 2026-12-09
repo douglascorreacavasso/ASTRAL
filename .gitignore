@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+**/DADOS/*
+!**/DADOS/LEIA-ME.txt
+**/SAIDA/
+.env
+*.pem
+*.key

@@ -1,0 +1,10 @@
+ASTRAL V5.5 — ESFERAS DE TEMAS
+
+WINDOWS 10/11 x86-64: extraia o ZIP em uma pasta nova. Clique em ASTRAL.exe, ABRIR_ASTRAL.exe ou INSTALAR_ASTRAL.exe. Para Connect use ABRIR_ASTRAL_CELULAR.exe. Todos são aplicações gráficas; não exigem digitação no CMD. Os BATs correspondentes também chamam o instalador, usando a pasta do próprio arquivo.
+Se não instalado: janela Sim/Não e progresso da instalação. Se a V5.5 estiver instalada corretamente: abre a instalação existente. Se estiver usando a V5.4, feche o ASTRAL e abra ASTRAL.exe da nova pasta para atualizar; seus dados são preservados. A primeira instalação requer internet e compila o ASTRAL no dispositivo. Dados pessoais ficam em ~/.astral. Uma instalação anterior será preservada antes da substituição. Erros aparecem em janela e em %LOCALAPPDATA%\ASTRAL-build\startup.log ou na pasta de logs indicada.
+O EXE inicial não possui assinatura digital. Não desative as proteções do Windows. Consulte docs/PUBLICACAO_WINDOWS_SEGURA.md (repositório completo) para o instalador convencional e assinatura.
+macOS: INSTALAR_ASTRAL.app pelo Finder. Linux x86-64: INSTALAR_ASTRAL_LINUX. Os dois requerem Python 3.11+ com Tk e componentes gráficos do sistema.
+GitHub Pages: index.html na raiz, configure GitHub Actions. O site baixa o pacote de instalação atualizado.
+A execução GUI e a instalação final ainda precisam ser testadas em Windows real.
+
+TEMAS: clique nas dez esferas da barra superior, antes de Ambientes. Branco e ouro, Neon e oito paletas; Observatório permanece padrão.

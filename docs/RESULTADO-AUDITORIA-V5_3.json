@@ -1,0 +1,11 @@
+{
+  "perfis": {
+    "A_rotas_publicas": 250000,
+    "B_modelo_isolamento": 250000,
+    "C_motor_angular": 250000,
+    "D_worker_pacote": 250000
+  },
+  "total": 1000000,
+  "resultado": "aprovado",
+  "referencias": 65
+}

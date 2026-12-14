@@ -1,0 +1,2 @@
+.\legado\PROGRAMA_V1\ferramentas\construir_linha_base_tecnicas.py:5: SyntaxWarning: "\c" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\c"? A raw string is also an option.
+  Uso: python ferramentas\construir_linha_base_tecnicas.py [n_com_hora] [n_sem_hora]   (semente fixa: o resultado se repete)"""

@@ -1,0 +1,11 @@
+{
+  "nome": "ASTRAL",
+  "versao": "0.1.0",
+  "fonte": "build-astral.yml",
+  "artefato": "ASTRAL-windows-latest",
+  "arquivos": [
+    "*.exe",
+    "*.exe.sha256"
+  ],
+  "prerelease": false
+}

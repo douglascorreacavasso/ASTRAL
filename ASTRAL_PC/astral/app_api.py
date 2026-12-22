@@ -13,6 +13,11 @@ from . import dados as D, efemerides as E, formatos as F, textos as T, tradicoes
 from .cidades import CIDADES, FUSO_PADRAO, SEM_VERAO
 from . import cidades as CID
 
+try:
+    from .uso_do_grafo import UsoDoGrafo
+except ImportError:          # versão do navegador, que não traz o sqlite3: segue sem o grafo
+    UsoDoGrafo = None
+
 ESC = html.escape
 DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 MIN_RETORNOS = 20
@@ -101,6 +106,7 @@ class Astral(PerguntarMixin, AulasMixin, EntradaMixin, CasalTelasMixin, Tecnicas
     def __init__(self, pasta_dados, gep=None):
         self.a = Armazem(pasta_dados)
         self.gep = gep
+        self.uso = UsoDoGrafo(os.path.join(pasta_dados, "grafo-aprendizado.sqlite"), "ASTRAL") if UsoDoGrafo and not self.publico else None
         self._cache = {}
         # V5 (21/11): só cria pessoas.json se ele NÃO existe. Antes, um arquivo estragado (e sem .bak) era trocado por uma lista vazia
         if not os.path.exists(os.path.join(pasta_dados, "pessoas.json")) and not os.path.exists(os.path.join(pasta_dados, "pessoas.json.bak")):
@@ -388,6 +394,7 @@ class Astral(PerguntarMixin, AulasMixin, EntradaMixin, CasalTelasMixin, Tecnicas
         w = self.pesos_frases()
         w[fid] = max(0.1, min(3.0, w.get(fid, 1.0) + (0.25 if bom else -0.25)))
         self.a.gravar("pesos_frases.json", w)
+        self._aprender("frase:" + fid, bom, "leitura", "serviu" if bom else "nao_serviu")
         self._gep({"acao": "episodio", "nos": [{"nome": "frase_" + fid.replace(":", "_"), "texto": f"frase {fid}", "tipo": "padrao", "camada": "frases"}], "entrada": f"frase {fid} {'sim' if bom else 'não'}", "origem": "douglas_feedback"})
         return w[fid]
 
@@ -742,6 +749,10 @@ class Astral(PerguntarMixin, AulasMixin, EntradaMixin, CasalTelasMixin, Tecnicas
                     mexeu = True
         self.a.gravar("pesos.json", pw)
         nota = sum({"sim": 1.0, "parcial": 0.5, "nao": 0.0}[r] for f, r in zip(s["frases"], respostas) if not f["controle"]) / max(1, sum(1 for f in s["frases"] if not f["controle"]))
+        # por camada da sugestão, com as frases de controle à parte: elas medem o acaso e não podem virar acerto do mapa
+        for f, resp in zip(s["frases"], respostas):
+            if resp != "parcial":
+                self._aprender("controle" if f["controle"] else "camada:" + str(f["camada"]), resp == "sim", "objetivo:" + s["objetivo"], resp)
         r = self._gep({"acao": "episodio", "nos": [{"nome": "objetivo_" + s["objetivo"].lower().replace(" ", "_"), "texto": s["objetivo"], "tipo": "conceito", "camada": "objetivos"}], "entrada": f"retorno {sid}", "origem": "douglas_feedback"})
         if r and r.get("episodio"):
             self._gep({"acao": "feedback", "episodio": r["episodio"], "nota": nota, "texto": f"retorno {sid}", "origem": "douglas_feedback"})
@@ -850,6 +861,10 @@ class Astral(PerguntarMixin, AulasMixin, EntradaMixin, CasalTelasMixin, Tecnicas
                         "<li><b>Config → Exportar:</b> gera cartão, roda, matriz, ficha, PDF, WhatsApp e mais, nos 3 modos.</li></ol><p class='aviso'>Ferramenta de reflexão: não substitui decisões práticas, nem orientação médica, jurídica ou financeira.</p>")
 
     # ------------------------------------------------------------------ GEP
+    def _aprender(self, acao, certo, origem, destino):
+        if self.uso:
+            self.uso.passo(acao, certo, origem=origem, destino=destino)
+
     def _gep(self, pedido):
         if not self.gep:
             return None

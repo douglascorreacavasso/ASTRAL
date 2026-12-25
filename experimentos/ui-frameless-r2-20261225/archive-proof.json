@@ -1,0 +1,12 @@
+{
+  "original_sha": "88c3541a99c4d2b74305792da7be6d6f620cb8be1196dd4394f2b532cc83542e",
+  "candidate_sha": "c241d019d4661f5ec9d345711360688313f95fa953aec1d751e8e6f492168c58",
+  "original_backup_sha": "88c3541a99c4d2b74305792da7be6d6f620cb8be1196dd4394f2b532cc83542e",
+  "source_sha": "eefc71503e55b703d992a1f00747fedcde60a0cb49cdd00b2d5a3c7f1908fa85",
+  "candidate_source_sha": "213dd79aec93ac285816b178cfd0bab1b52e0fcf9cb7e3ce33dfce77e66b9839",
+  "only_entry_ASTRAL_PC_changed": true,
+  "other_carchive_entries_exact": 11,
+  "PE_prefix_identical": true,
+  "complete_PYZ_identical": true,
+  "compiled_source_original_exact": true
+}

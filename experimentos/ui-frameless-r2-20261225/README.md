@@ -1,0 +1,5 @@
+# ASTRAL PC — janela integrada R2
+
+Mudança exclusivamente da entrada visual PyInstaller ASTRAL_PC. O executável original corresponde exatamente ao código-fonte local compilado Python 3.13; PE, PYZ e outras 11 entradas comprimidas permanecem byte-idênticas. Backup e cópia de restauração SHA-256 88c3541a99c4d2b74305792da7be6d6f620cb8be1196dd4394f2b532cc83542e, EXE instalado c241d019d4661f5ec9d345711360688313f95fa953aec1d751e8e6f492168c58. Instalação restrita ao EXE e aplicativo fechado. R1 não aprovado: drag. R2 usa ponte de janela para mover ao soltar o ponteiro; não é arraste continuamente animado. Resultado 24/24 flags verdadeiras em modo QA sintético do próprio EXE, sem iniciar o servidor nem consultar dados/arquivos pessoais. Header existente, sem caption, cantos, minimizar, maximizar/restaurar, fechar, resize e foco; DPI 96. Captura apenas da janela sintética. Interface real do aplicativo ainda precisa revisão visual do usuário, não houve leitura ou cálculo de mapas astrais.
+
+TARÔ instalado é outro runtime: EXE com entrada lancador_web, Edge/Chrome --app, não nucleo_portatil. Não alterado, requer host separado e prova de paridade antes de migrar.

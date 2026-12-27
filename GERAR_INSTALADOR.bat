@@ -1,7 +1,7 @@
 @echo off
-chcp 65001 >nul
-title Gerar instalador a partir desta pasta
-echo Gerando instalador com o codigo que esta nesta pasta agora...
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ferramentas_instalador\gerar_instalador.ps1"
-echo.
-pause
+setlocal
+cd /d "%~dp0"
+where py >nul 2>nul
+if errorlevel 1 exit /b 1
+py -3 "%~dp0distribuicao\build.py"
+exit /b %ERRORLEVEL%

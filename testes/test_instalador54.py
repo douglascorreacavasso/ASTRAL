@@ -10,16 +10,20 @@ class SetupContract(unittest.TestCase):
         primary=(ROOT/ALIASES[0]).read_bytes()
         for name in ALIASES:
             exe=ROOT/name;self.assertEqual(exe.read_bytes(),primary)
-            self.assertEqual(check(exe,ROOT/'ASTRAL_PC/web/astral.ico'),6)
+            self.assertEqual(check(exe,ROOT/'ASTRAL_PC/web/astral.ico'),9)
             b=exe.read_bytes();pe=struct.unpack_from('<I',b,60)[0]
             self.assertEqual(struct.unpack_from('<H',b,pe+4)[0],0x8664)
     def test_root_windows_bats(self):
-        for name in ('ASTRAL.bat','ABRIR_ASTRAL.bat','ABRIR_ASTRAL_CELULAR.bat','GERAR_INSTALADOR.bat'):
+        for name in ('ASTRAL.bat','ABRIR_ASTRAL.bat','ABRIR_ASTRAL_CELULAR.bat'):
             s=(ROOT/name).read_text().lower()
             for key in ('%~dp0instalar_astral.exe','if not exist','start "" /d "%~dp0."','if errorlevel 1','startup.log','messagebox'):
                 self.assertIn(key,s)
             self.assertNotRegex(s,r'\b(set /p|pause|executionpolicy)\b')
             if 'CELULAR' in name:self.assertIn('--celular',s)
+    def test_generator_contract(self):
+        s=(ROOT/'GERAR_INSTALADOR.bat').read_text().lower()
+        self.assertIn('distribuicao\\build.py',s)
+        self.assertNotRegex(s,r'\b(pause|executionpolicy)\b')
     def test_native_gui_consent_and_progress_contract(self):
         s=(ROOT/'distribuicao/windows/main.go').read_text()
         for key in ('MessageBoxW','CreateWindowExW','msctls_progress32','Deseja instalar','guiInstall','SetTimer','GetMessageW','DispatchMessageW','stage(100','Get-AuthenticodeSignature','sha256.New','--self-test-gui'):

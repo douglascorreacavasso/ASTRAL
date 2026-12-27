@@ -332,6 +332,7 @@ def calcular_casal(mA, mB, fator_orbe=1.0):
     if not (mA["hora_conhecida"] and mB["hora_conhecida"]):
         avisos.append("sem a hora de uma das pessoas, o mapa composto e as casas ficam incompletos")
     return {"modo": "casal", "A": mA, "B": mB, "aspectos": asp, "areas": areas, "geral": geral, "relacao_sois": rel_nome,
+            "fator_orbe": fator_orbe,
             "composto": {k: {"lon": round(v, 3), "signo": E.signo_idx(v), "signo_nome": E.SIGNOS[E.signo_idx(v)][0]} for k, v in comp.items()},
             "composto_asc": ({"lon": round(compasc, 3), "signo_nome": E.SIGNOS[E.signo_idx(compasc)][0]} if compasc is not None else None),
             "sobreposicao": sobre, "avisos": avisos}

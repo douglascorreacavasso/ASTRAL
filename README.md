@@ -5,7 +5,7 @@ Extraia **todo** o ZIP em uma pasta nova. Abra `ASTRAL.exe`, `ABRIR_ASTRAL.exe` 
 
 Os BATs usam caminho absoluto baseado na própria pasta, diretório de trabalho explícito, verificação de existência e diagnóstico imediato de erro. Um BAT pode piscar o CMD por associação do Windows; os EXEs são a opção sem console. A versão 5.4 não inicia o assistente por script PowerShell e não modifica políticas de execução. PowerShell continua sendo usado para funções específicas do sistema, como validação Authenticode do WebView2 e criação de atalhos. Os erros do bootstrapper são apresentados em janela e registrados em `%LOCALAPPDATA%\ASTRAL-build\startup.log` ou em `jobs\install-*\install.log`.
 
-O aplicativo final fica em `%LOCALAPPDATA%\Programs\ASTRAL\ASTRAL.exe` com sua pasta `_internal`. O assistente preserva instalações incompletas antes da substituição, e não remove os dados pessoais em `~/.astral`. Uma instalação existente da V5.5 é reutilizada. A pasta extraída já contém os EXEs de inicialização com ícone; não copie o EXE final instalado isoladamente.
+O aplicativo final fica em `%LOCALAPPDATA%\Programs\ASTRAL\ASTRAL.exe` com sua pasta `_internal`. O assistente preserva instalações incompletas antes da substituição, e não remove os dados pessoais em `~/.astral`. Uma instalação existente da V5.6 é reutilizada; versões anteriores recebem confirmação de atualização. A pasta extraída já contém os EXEs de inicialização com ícone; não copie o EXE final instalado isoladamente.
 
 O bootstrapper foi compilado e seus recursos verificados, mas não foi executado em Windows real neste ambiente. Ele ainda não possui assinatura digital. Não desative o Defender/SmartScreen. A alternativa de distribuição convencional está nas receitas Inno Setup e no workflow `Build ASTRAL desktop`; a compilação do pacote convencional e assinatura de código permanecem dependentes de Windows e do certificado do publicador. Consulte `docs/PUBLICACAO_WINDOWS_SEGURA.md` no repositório completo.
 
@@ -23,3 +23,17 @@ Extraia diretamente na raiz do repositório, preserve `.github` e `.nojekyll`. E
 
 ## V5.5 — Esferas de temas
 A barra superior recebeu dez esferas: Observatório (roxo e dourado, padrão), Branco e ouro, Neon, Nebulosa, Solar, Lunar, Hermético, Esmeralda, Abismo e Rubi. Clique para aplicar imediatamente a paleta; o seletor textual continua disponível. A escolha é armazenada localmente e incluída no backup de preferências. No desktop, a nova distribuição preserva o perfil WebView e verifica a presença dos recursos da V5.5 antes de abrir uma instalação antiga. Feche o ASTRAL instalado e execute o `ASTRAL.exe` da nova pasta extraída; autorize a atualização gráfica se solicitada. A versão pública usa os mesmos temas e cache PWA atualizado. Cores semânticas de diagramas, QR e relatórios exportados permanecem independentes da paleta da interface. Instaladores continuam sem assinatura digital. A atualização local ainda requer as dependências da V5.4 e internet.
+
+
+## V5.6 — Celestial
+- Novo formato **Celestial** e **Celestial SVG**, selecionável em Meu mapa e Nós dois, além da exportação. Roda e notas vêm do motor astrológico local; nenhum resultado está fixado no código.
+- O design compartilhado de 23 rotas preserva navegação e dez temas. O tema Observatório usa uma imagem real renderizada no Blender, com paletas de referência do CIS. A lua crescente original recebeu acabamento dourado 3D, com nove tamanhos ICO, PNG PWA e ICNS.
+- Restaurado o verificador de posições/casas (gabarito do histórico), sem alterar efemérides. A moldura integrada Windows mantém os controles anteriores.
+- Testes locais: 69/69 combinações de rota/resolução em servidor real e Edge, 42/42 testes de temas e cartão, 0 erros JS. Cinco testes de exportação Celestial. Os mapas de teste são fictícios; não se publicam dados pessoais.
+- Windows: os lançadores da raiz têm ícone verificado. O instalador convencional pode ser compilado com PyInstaller e Inno Setup. Não há assinatura digital. Linux/macOS e PWA real pelo CDN não foram homologados nesta rodada.
+- Para voltar à versão anterior, mantenha o instalador/commit anterior e backups de dados; não apague ~/.astral. As alterações de formato são aditivas.
+- Astrologia = leitura simbólica, não instrumento científico de previsão ou compatibilidade real.
+
+### Reproduzir a arte
+`blender --background --factory-startup --threads 2 --python scripts/render_celestial.py -- pasta-de-saida paleta.json`
+Paleta usada em `docs/celestial-palette.json`. O render é local, sem dados pessoais. Para recompilar lançadores Windows: `python scripts/build_bootstrap_celestial.py caminho-do-go.exe pasta-nova`.

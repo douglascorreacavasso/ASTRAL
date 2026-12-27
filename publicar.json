@@ -1,6 +1,6 @@
 {
   "nome": "ASTRAL",
-  "versao": "0.1.0",
+  "versao": "5.6.0",
   "fonte": "build-astral.yml",
   "artefato": "ASTRAL-windows-latest",
   "arquivos": [
@@ -8,5 +8,6 @@
     "*.exe.sha256"
   ],
   "prerelease": false,
-  "revisao": 3
+  "revisao": 4,
+  "observacao": "Celestial: novos formatos HTML/SVG, identidade lunar renderizada, ícone Windows e revisão visual das 23 rotas; instalador convencional local validado. Resultados astrológicos simbólicos."
 }

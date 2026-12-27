@@ -510,6 +510,11 @@ REGISTRO.update(_FX.REGISTRO_EXTRA)
 REGISTRO["pdf"] = ("Relatório em PDF (usuário final)", fmt_pdf)
 REGISTRO["pdf_pro"] = ("Relatório em PDF completo (profissional)", fmt_pdf_pro)
 NIVEIS = _FX.NIVEIS
+from .celestial import fmt_celestial, fmt_celestial_svg
+REGISTRO["celestial"] = ("Cartao celestial (HTML)", fmt_celestial)
+REGISTRO["celestial_svg"] = ("Cartao celestial (SVG)", fmt_celestial_svg)
+NIVEIS = {k: list(v) for k, v in NIVEIS.items()}
+NIVEIS["usuario"].extend(["celestial", "celestial_svg"])
 
 
 def formatos_do_nivel(nivel):

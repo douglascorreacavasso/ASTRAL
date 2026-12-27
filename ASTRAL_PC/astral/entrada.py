@@ -21,6 +21,8 @@ ESC = html.escape
 
 # (código do formato, nome na tela, o que é)
 ESTILOS = [
+    ("celestial", "Celestial", "mapa celestial com roda nativa e dados calculados"),
+    ("celestial_svg", "Celestial SVG", "mapa celestial vetorial editável"),
     ("cartao", "Cartão", "o cartão «Meu Mapa Astral» com pedra, pontos fortes, desafios e conselho"),
     ("resumo", "Resumo", "uma página curta e direta"),
     ("stories", "Stories", "formato vertical para compartilhar"),
@@ -33,7 +35,7 @@ ESTILOS = [
 ]
 POR_CODIGO = {c: (n, d) for c, n, d in ESTILOS}
 # o estilo "Compatibilidade" só faz sentido para duas pessoas
-ESTILOS_CASAL = [("compat", "Compatibilidade", "como os dois se encontram, área por área")] + [e for e in ESTILOS if e[0] != "calendario"]
+ESTILOS_CASAL = [e for e in ESTILOS if e[0] == "celestial"] + [("compat", "Compatibilidade", "como os dois se encontram, área por área")] + [e for e in ESTILOS if e[0] not in ("calendario", "celestial")]
 ESCOPOS = [("natal", "Meu mapa"), ("dia", "Um dia específico"), ("casal", "Nós dois")]
 
 
@@ -246,7 +248,7 @@ class EntradaMixin:
             return self._resultado_simples(p, x, m)
         if x.get("escopo") in ("dia", "casal"):
             return self._resultado_simples(p, x, m, modo="profissional")
-        estilo = x.get("estilo") if x.get("estilo") in POR_CODIGO else "cartao"
+        estilo = x.get("estilo") if x.get("estilo") in POR_CODIGO else "celestial"
         vista = x.get("vista") if x.get("vista") in ("dados", "exibicao") else "dados"
         B = D.blocos(m)
         cab = self._cabecalho_resultado(B, "modo profissional") + self._escolha_escopo("natal")

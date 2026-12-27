@@ -69,7 +69,7 @@ def install(emit):
 
 def current(exe):
     bundle=exe.parents[2]/"Contents" if SYSTEM=="Darwin" else exe.parent
-    return any(p.is_file() for p in (bundle/"Resources/web/theme-v55.js",bundle/"Frameworks/web/theme-v55.js",bundle/"_internal/web/theme-v55.js"))
+    return any(p.is_file() for p in (bundle/"Resources/web/celestial-v56.css",bundle/"Frameworks/web/celestial-v56.css",bundle/"_internal/web/celestial-v56.css"))
 
 def main():
     for exe in NATIVE:

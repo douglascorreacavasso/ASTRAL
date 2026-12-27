@@ -2,7 +2,7 @@
 AppId=ASTRAL.Desktop
 AppName=ASTRAL
 AppPublisher=ASTRAL Project
-AppVersion=5.5
+AppVersion=5.6
 SetupIconFile={#SourceDir}\_internal\web\astral.ico
 DefaultDirName={localappdata}\Programs\ASTRAL
 DefaultGroupName=ASTRAL

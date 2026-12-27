@@ -11,4 +11,4 @@ class Bootstrap(unittest.TestCase):
   with tempfile.TemporaryDirectory() as t: self.assertFalse(b.ready(Path(t),'Linux'))
  def test_valid_and_wrong_version(self):
   with tempfile.TemporaryDirectory() as t:
-   r=Path(t); p=b.python_path(r,'Linux'); p.parent.mkdir(parents=True); p.touch(); q=r/'ASTRAL_PC/ASTRAL_PC.py'; q.parent.mkdir(); q.touch(); m=r/'ready.json'; m.write_text(json.dumps({'version':'5.6','system':'Linux'})); self.assertTrue(b.ready(r,'Linux')); m.write_text('{}'); self.assertFalse(b.ready(r,'Linux'))
+   r=Path(t); p=b.python_path(r,'Linux'); p.parent.mkdir(parents=True); p.touch(); q=r/'ASTRAL_PC/ASTRAL_PC.py'; q.parent.mkdir(); q.touch(); m=r/'ready.json'; m.write_text(json.dumps({'version':'5.7.1','system':'Linux'})); self.assertTrue(b.ready(r,'Linux')); m.write_text('{}'); self.assertFalse(b.ready(r,'Linux'))

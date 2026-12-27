@@ -7,7 +7,7 @@ from ctypes import wintypes
 root=pathlib.Path(__file__).resolve().parents[1]
 go=pathlib.Path(sys.argv[1]).resolve();stage=pathlib.Path(sys.argv[2]).resolve();stage.mkdir(exist_ok=False)
 icon=root/'ASTRAL_PC/web/astral.ico'
-env=dict(os.environ,GOOS='windows',GOARCH='amd64',CGO_ENABLED='0',GO111MODULE='off',GOPROXY='off',GOSUMDB='off',GOTOOLCHAIN='local',GOCACHE=str(stage/'gocache'),GOPATH=str(stage/'gopath'),GOMAXPROCS='2')
+env=dict(os.environ,GOOS='windows',GOARCH='amd64',CGO_ENABLED='0',GO111MODULE='off',GOPROXY='off',GOSUMDB='off',GOTOOLCHAIN='local',GOCACHE=os.environ.get('ASTRAL_GO_CACHE',str(stage/'gocache')),GOPATH=str(stage/'gopath'),GOMAXPROCS='1')
 exe=stage/'ASTRAL-bootstrap.exe'
 subprocess.run([str(go),'build','-trimpath','-ldflags=-H=windowsgui -s -w','-o',str(exe),str(root/'distribuicao/windows/main.go')],env=env,cwd=stage,check=True)
 dll=ctypes.WinDLL('kernel32',use_last_error=True)

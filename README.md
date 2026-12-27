@@ -5,7 +5,7 @@ Extraia **todo** o ZIP em uma pasta nova. Abra `ASTRAL.exe`, `ABRIR_ASTRAL.exe` 
 
 Os BATs usam caminho absoluto baseado na própria pasta, diretório de trabalho explícito, verificação de existência e diagnóstico imediato de erro. Um BAT pode piscar o CMD por associação do Windows; os EXEs são a opção sem console. A versão 5.4 não inicia o assistente por script PowerShell e não modifica políticas de execução. PowerShell continua sendo usado para funções específicas do sistema, como validação Authenticode do WebView2 e criação de atalhos. Os erros do bootstrapper são apresentados em janela e registrados em `%LOCALAPPDATA%\ASTRAL-build\startup.log` ou em `jobs\install-*\install.log`.
 
-O aplicativo final fica em `%LOCALAPPDATA%\Programs\ASTRAL\ASTRAL.exe` com sua pasta `_internal`. O assistente preserva instalações incompletas antes da substituição, e não remove os dados pessoais em `~/.astral`. Uma instalação existente da V5.6 é reutilizada; versões anteriores recebem confirmação de atualização. A pasta extraída já contém os EXEs de inicialização com ícone; não copie o EXE final instalado isoladamente.
+O aplicativo final fica em `%LOCALAPPDATA%\Programs\ASTRAL\ASTRAL.exe` com sua pasta `_internal`. O assistente preserva instalações incompletas antes da substituição, e não remove os dados pessoais em `~/.astral`. Uma instalação existente da V5.7.1 é reutilizada; versões anteriores recebem confirmação de atualização. A pasta extraída já contém os EXEs de inicialização com ícone; não copie o EXE final instalado isoladamente.
 
 O bootstrapper foi compilado e seus recursos verificados, mas não foi executado em Windows real neste ambiente. Ele ainda não possui assinatura digital. Não desative o Defender/SmartScreen. A alternativa de distribuição convencional está nas receitas Inno Setup e no workflow `Build ASTRAL desktop`; a compilação do pacote convencional e assinatura de código permanecem dependentes de Windows e do certificado do publicador. Consulte `docs/PUBLICACAO_WINDOWS_SEGURA.md` no repositório completo.
 
@@ -24,6 +24,17 @@ Extraia diretamente na raiz do repositório, preserve `.github` e `.nojekyll`. E
 ## V5.5 — Esferas de temas
 A barra superior recebeu dez esferas: Observatório (roxo e dourado, padrão), Branco e ouro, Neon, Nebulosa, Solar, Lunar, Hermético, Esmeralda, Abismo e Rubi. Clique para aplicar imediatamente a paleta; o seletor textual continua disponível. A escolha é armazenada localmente e incluída no backup de preferências. No desktop, a nova distribuição preserva o perfil WebView e verifica a presença dos recursos da V5.5 antes de abrir uma instalação antiga. Feche o ASTRAL instalado e execute o `ASTRAL.exe` da nova pasta extraída; autorize a atualização gráfica se solicitada. A versão pública usa os mesmos temas e cache PWA atualizado. Cores semânticas de diagramas, QR e relatórios exportados permanecem independentes da paleta da interface. Instaladores continuam sem assinatura digital. A atualização local ainda requer as dependências da V5.4 e internet.
 
+
+## V5.7.1 — Cabeçalho integrado
+- Sem barra de título clássica no Windows: três botões fixos, cabeçalho escuro integrado, moldura arredondada e regiões de arraste/redimensionamento nas bordas e cantos nativos.
+- Lua C dourada iluminada, vidro e 10 paletas preservados. A abertura no Windows usa a moldura Win32 sem legenda clássica.
+- Correções de navegação compacta no desktop, sem alterar a interface móvel.
+- Versão exata confirmada pelo marcador local; ver docs/INTEGRATED_R571.md.
+
+## V5.7 — Vidro celestial
+- Lua mais larga e anel preservado, reflexos em materiais tridimensionais renderizados localmente em Blender.
+- Painéis com superfície vítrea, estrelas suaves e redução de movimento (fundo estático). Todos os dez temas e mapas existentes foram preservados.
+- O instalador identifica versão exata 5.7.0 por marcador local e conserva dados do usuário. Consulte docs/CELESTIAL_R57.md.
 
 ## V5.6 — Celestial
 - Novo formato **Celestial** e **Celestial SVG**, selecionável em Meu mapa e Nós dois, além da exportação. Roda e notas vêm do motor astrológico local; nenhum resultado está fixado no código.

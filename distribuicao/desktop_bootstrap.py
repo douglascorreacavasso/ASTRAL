@@ -15,7 +15,7 @@ def python_path(target, system):
     return target/'venv'/('Scripts/python.exe' if system=='Windows' else 'bin/python')
 def ready(target, system):
     try:
-        return json.loads((target/'ready.json').read_text()) == {'version':'5.6','system':system} and python_path(target,system).is_file() and (target/'ASTRAL_PC/ASTRAL_PC.py').is_file()
+        return json.loads((target/'ready.json').read_text()) == {'version':'5.7.1','system':system} and python_path(target,system).is_file() and (target/'ASTRAL_PC/ASTRAL_PC.py').is_file()
     except (OSError, ValueError):
         return False
 def shortcut(system, exe, arguments=(), icon=None):

@@ -93,7 +93,8 @@ func installed(target string) bool {
 	return file(filepath.Join(target, "ASTRAL.exe")) && file(filepath.Join(target, "_internal", "web", "index.html"))
 }
 func current(target string) bool {
-	return installed(target) && file(filepath.Join(target, "_internal", "web", "celestial-v56.css"))
+	version, err := os.ReadFile(filepath.Join(target, "_internal", "web", "release-version.txt"))
+	return installed(target) && err == nil && strings.TrimSpace(string(version)) == "5.7.1" && file(filepath.Join(target, "_internal", "web", "celestial-glass.webp"))
 }
 func launch(path string, connect bool) error {
 	arg := ""
@@ -523,7 +524,7 @@ func main() {
 		return
 	}
 	if installed(target) {
-		if dialog("Deseja atualizar o ASTRAL para 5.6?\n\nFeche a janela do ASTRAL antes de continuar. Seus mapas e dados serão preservados. A atualização requer internet.", 0x24) != 6 {
+		if dialog("Deseja atualizar o ASTRAL para 5.7.1?\n\nFeche a janela do ASTRAL antes de continuar. Seus mapas e dados serão preservados. A atualização requer internet.", 0x24) != 6 {
 			return
 		}
 	} else if dialog("Deseja instalar o ASTRAL neste dispositivo?\n\nA primeira instalação baixa Python e bibliotecas oficiais e prepara o aplicativo desktop. Requer internet. Uma instalação anterior será preservada antes da substituição.", 0x24) != 6 {

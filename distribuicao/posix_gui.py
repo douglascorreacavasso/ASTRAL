@@ -69,7 +69,11 @@ def install(emit):
 
 def current(exe):
     bundle=exe.parents[2]/"Contents" if SYSTEM=="Darwin" else exe.parent
-    return any(p.is_file() for p in (bundle/"Resources/web/celestial-v56.css",bundle/"Frameworks/web/celestial-v56.css",bundle/"_internal/web/celestial-v56.css"))
+    for web in (bundle/"Resources/web",bundle/"Frameworks/web",bundle/"_internal/web"):
+        try:
+            if (web/"release-version.txt").read_text(encoding="utf-8").strip()=="5.7.1" and (web/"celestial-glass.webp").is_file(): return True
+        except OSError: pass
+    return False
 
 def main():
     for exe in NATIVE:

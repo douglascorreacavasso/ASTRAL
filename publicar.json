@@ -1,6 +1,6 @@
 {
   "nome": "ASTRAL",
-  "versao": "5.7.1",
+  "versao": "5.7.2",
   "fonte": "build-astral.yml",
   "artefato": "ASTRAL-windows-latest",
   "arquivos": [

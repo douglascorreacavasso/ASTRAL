@@ -42,8 +42,9 @@ if "--native-qa" in sys.argv:
         not all(Path(x).resolve().is_relative_to(QA_ROOT) for x in (BASE_DADOS,DADOS,SAIDA))):
         raise SystemExit("QA requires an explicitly isolated synthetic profile")
 api_web.criar(DADOS, SAIDA)
+api_web._A.cain_base = BASE_DADOS
 TRAVA = threading.Lock()          # o motor faz uma conta por vez (os dados são arquivos)
-SO_NO_PC = {"celular_info", "celular_revogar"}
+SO_NO_PC = {"celular_info", "celular_revogar", "cain_study"}
 CONNECT = None
 
 
@@ -96,6 +97,16 @@ class Pedido(BaseHTTPRequestHandler):
         if ac in SO_NO_PC:
             if getattr(self, "acesso_remoto", False) or self.client_address[0] not in ("127.0.0.1", "::1"):
                 return self._enviar(403, json.dumps({"erro": "Esta ação fica no PC."}))
+            if ac == "cain_study":
+                try:
+                    from astral.cain_study import dispatch
+                    d=json.loads(corpo);pid=d.get("pessoa")
+                    if not isinstance(pid,str) or not any(p.get("id")==pid for p in api_web._A.pessoas()):
+                        raise ValueError("Abra um perfil antes de criar a rota.")
+                    with TRAVA: result=dispatch(BASE_DADOS,pid,d)
+                    return self._enviar(200,json.dumps(result,ensure_ascii=False))
+                except Exception as e:
+                    return self._enviar(400,json.dumps({"erro":str(e)[:200]},ensure_ascii=False))
             if ac == "celular_revogar":
                 if CONNECT:
                     CONNECT["servidor"].RequestHandlerClass.revogar_todas()

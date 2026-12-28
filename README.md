@@ -48,3 +48,6 @@ A barra superior recebeu dez esferas: Observatório (roxo e dourado, padrão), B
 ### Reproduzir a arte
 `blender --background --factory-startup --threads 2 --python scripts/render_celestial.py -- pasta-de-saida paleta.json`
 Paleta usada em `docs/celestial-palette.json`. O render é local, sem dados pessoais. Para recompilar lançadores Windows: `python scripts/build_bootstrap_celestial.py caminho-do-go.exe pasta-nova`.
+
+## Candidato 5.7.2 — CAIN R24
+Consulte [integração CAIN R24 ASTRAL](docs/CAIN-R24-ASTRAL.md). Rotas e desafios de estudo compostos, fallback criativo do gerador misturado, memória CAIN isolada. Este branch não substitui os downloads estáveis 5.7.1 sem homologação.

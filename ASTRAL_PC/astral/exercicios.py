@@ -192,6 +192,17 @@ class ExerciciosMixin:
             except ValueError:
                 continue
             cand.append((_peso(itens.get(q["chave"])), tk, q))
+        if not cand:
+            # Normal native generator remains the default. Only mixed mode can broaden
+            # its objective after failure; never silently switch an explicit topic.
+            if not tipo and getattr(self,"cain_base",None) and aluno:
+                from .cain_study import fallback_exercise
+                tk,q=fallback_exercise(self.cain_base,aluno,rng)
+                result=publica(q,tk)
+                result["caixa"]=itens[q["chave"]]["caixa"] if q["chave"] in itens else None
+                result["origem"]="cain_r24_fallback"
+                return result
+            raise ValueError("Nenhum exercício válido encontrado para o assunto.")
         tot = sum(w for w, _, _ in cand)
         x = rng.random() * tot
         for w, tk, q in cand:

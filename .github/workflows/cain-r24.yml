@@ -1,0 +1,19 @@
+name: ASTRAL CAIN R24 contracts
+on:
+  push:
+    branches: ['candidate/astral-cain-r24']
+  pull_request:
+    paths:
+      - 'ASTRAL_PC/**'
+      - 'testes/test_cain_r24.py'
+      - '.github/workflows/cain-r24.yml'
+jobs:
+  native-contract:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python testes/test_cain_r24.py
+      - run: node --check ASTRAL_PC/web/cain-study.js

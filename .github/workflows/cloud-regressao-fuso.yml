@@ -1,0 +1,23 @@
+name: ASTRAL - regressao isolada candidata
+on:
+  push:
+    branches: ['candidate/fuso-civil-utc-20261231']
+  pull_request:
+    branches: ['main']
+    paths:
+      - 'testes/test_fuso_historico_utc.py'
+      - 'ASTRAL_PC/astral/efemerides.py'
+      
+      - '.github/workflows/cloud-regressao-fuso.yml'
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python testes/test_fuso_historico_utc.py -v

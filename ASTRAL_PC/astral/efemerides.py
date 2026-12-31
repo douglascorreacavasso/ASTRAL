@@ -609,8 +609,10 @@ def versao_calculo():
 
 def _fmt_off(o):
     s = "+" if o >= 0 else "−"
-    o = abs(o)
-    return f"UTC {s}{int(o):02d}:{int(round((o - int(o)) * 60)):02d}"
+    total = round(abs(o) * 3600)
+    h, rem = divmod(total, 3600)
+    m, sec = divmod(rem, 60)
+    return f"UTC {s}{h:02d}:{m:02d}" + (f":{sec:02d}" if sec else "")
 
 
 def fuso_historico_texto(zona, ano, mes, dia, hora):
@@ -619,8 +621,13 @@ def fuso_historico_texto(zona, ano, mes, dia, hora):
         return ""
     off, aviso = fuso_local(zona, ano, mes, dia, hora)
     tr = _fusos()["zonas"][zona]
-    loc = (datetime.datetime(ano, mes, dia) + datetime.timedelta(hours=hora) - datetime.datetime(1970, 1, 1)).total_seconds()
-    utc = loc - off * 3600
+    local = datetime.datetime(ano, mes, dia) + datetime.timedelta(minutes=round(hora * 60))
+    loc = (local - datetime.datetime(1970, 1, 1)).total_seconds()
+    universal = local - datetime.timedelta(seconds=round(off * 3600))
+    utc = (universal - datetime.datetime(1970, 1, 1)).total_seconds()
+    # Uma hora civil pulada não tem instante UTC válido. Mantém a escolha
+    # histórica de cálculo, mas não atribui a ela um intervalo de verão falso.
+    estimada = _offset_utc(zona, utc) != round(off * 3600)
     ant = [t for t in tr if t[0] <= utc]
     prox = [t for t in tr if t[0] > utc]
     padrao = min(o for _, o in tr[1:]) / 3600.0 if len(tr) > 1 else off
@@ -632,7 +639,9 @@ def fuso_historico_texto(zona, ano, mes, dia, hora):
         o_antes = tr[i - 1][1] if i > 0 else tr_i[1]
         return (datetime.datetime(1970, 1, 1) + datetime.timedelta(seconds=tr_i[0] + o_antes)).strftime("%d/%m/%Y")
     data_txt = f"{dia:02d}/{mes:02d}/{ano}"
-    if off > padrao:
+    if estimada:
+        verao = f"hora civil inexistente em {data_txt}; deslocamento adotado para estimativa"
+    elif off > padrao:
         ini = d(ant[-1]) if ant else "?"
         fim = d(prox[0]) if prox else "?"
         verao = f"horário de verão VIGENTE em {data_txt} (de {ini} a {fim})"
@@ -640,8 +649,9 @@ def fuso_historico_texto(zona, ano, mes, dia, hora):
         ult = [t for t in ant if t[1] / 3600.0 <= padrao and tr.index(t) > 0 and tr[tr.index(t) - 1][1] / 3600.0 > padrao]
         ultimo = ult[-1] if ult else None
         verao = f"horário de verão não vigente em {data_txt}" + (f" (o último terminou em {d(ultimo)})" if ultimo and utc - ultimo[0] < 400 * 86400 else "")
-    hu = (hora - off) % 24
-    return (f"{_fmt_off(off)} · {zona} · {verao}. Hora universal: {int(hu):02d}:{int(round((hu - int(hu)) * 60)) % 60:02d}. "
+    hora_utc = universal.strftime("%H:%M:%S" if universal.second else "%H:%M")
+    rotulo = "Hora universal estimada" if estimada else "Hora universal"
+    return (f"{_fmt_off(off)} · {zona} · {verao}. {rotulo}: {hora_utc} ({universal:%d/%m/%Y}). "
             f"Fonte: tzdata {versao_tzdata()}, gravada junto do mapa." + (f" Atenção: {aviso}." if aviso else ""))
 
 
